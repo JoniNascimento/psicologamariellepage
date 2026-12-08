@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        // Headers V2 (v2/headers): o logo não encolhe. Se o menu não cabe, os itens se aproximam (header--tight); se ainda
+        // não couber, o menu vira o botão MENU com o offcanvas do celular (header--collapsed). Até 768px o CSS do bloco
+        // já esconde o menu, então o botão aparece sempre. Fica no <head> porque cada header chama logo depois do próprio
+        // HTML, antes de o loader sair (sem esperar o jQuery)
+        window.solusiteFitHeader = function (header, offcanvas) {
+            if (!header) return;
+            var mobile = window.matchMedia('(max-width: 768px)');
+            var button = header.querySelector(':scope > button[data-bs-toggle="offcanvas"]');
+            var overflows = function () { return header.scrollWidth > header.clientWidth + 1; };
+            var fit = function () {
+                // Mede sempre no estado do topo (o header rolado tem menos padding), sem animar a troca de classe:
+                // senão o menu poderia virar botão e voltar ao rolar a página
+                var scrolled = header.classList.contains('scrolled');
+                header.style.transition = 'none';
+                header.classList.remove('header--tight', 'header--collapsed', 'scrolled');
+                var collapsed = mobile.matches;
+                if (!collapsed && overflows()) {
+                    header.classList.add('header--tight');
+                    collapsed = overflows();
+                }
+                if (collapsed) {
+                    header.classList.remove('header--tight');
+                    header.classList.add('header--collapsed');
+                }
+                if (scrolled) header.classList.add('scrolled');
+                void header.offsetWidth;
+                header.style.transition = '';
+                [button, offcanvas].forEach(function (el) {
+                    if (el) el.classList.toggle('d-sm-none', !collapsed);
+                });
+            };
+            var pending = false;
+            var schedule = function () {
+                if (pending) return;
+                pending = true;
+                requestAnimationFrame(function () { pending = false; fit(); });
+            };
+            fit();
+            window.addEventListener('resize', schedule);
+            window.addEventListener('load', schedule);
+            if (document.fonts) document.fonts.ready.then(schedule);
+            var logo = header.querySelector('img');
+            if (logo && !logo.complete) logo.addEventListener('load', schedule);
+        };
+    </script>
+
+    <title>Tratamento para Transtorno de Ansiedade | Psicóloga Marielle Silva  CRP 08/15551</title>
+    <meta name="description" content="Na psicanálise, o tratamento da ansiedade vai além do alívio imediato dos sintomas." />
+    <meta name="keywords" content="Psicologia clínica, Psicanálise, psicologa em foz, psicologa em curitiba, psicologa atendimento on line, Psicanálise clínica, Psicóloga, Avaliação psicológica, Terapia de grupo, Dinâmica de grupos, Programação Neurolinguística (PNL), Atendimento psicológico acolhedor, Tratamento de traumas e conflitos, Psicoterapia individual, Clínica de psicologia segura, Escuta sem julgamentos, Psicoterapia em psicanálise, Psicóloga especializada em avaliação psicológica, Psicoterapia para traumas, Psicóloga em foz, Onde encontrar psicóloga em foz, Melhor psicóloga em foz, Clínica de psicologia em foz, Psicóloga para terapia em foz, Psicóloga para ansiedade em foz, Psicóloga para depressão em foz, Psicóloga para autoestima em foz, Psicóloga para autoconhecimento em foz, Psicóloga para bloqueios emocionais em foz, Psicóloga para traumas em foz, Psicóloga para luto em foz, Psicóloga para estresse em foz, Psicóloga para crise de pânico em foz, Psicóloga para fobias em foz, Psicóloga para relacionamentos em foz, Psicóloga para terapia de casal em foz, Psicóloga para terapia familiar em foz, Psicóloga para inteligência emocional em foz, Psicóloga para saúde mental em foz, Psicóloga especializada em TCC em foz, Psicóloga infantil em foz, Psicóloga para adolescentes em foz, Psicóloga para adultos em foz, Psicóloga para idosos em foz, Psicóloga comportamental em foz, Psicóloga humanista em foz, Psicóloga psicanalista em foz, Psicóloga especializada em transtornos emocionais em foz, Psicóloga para tratamento de transtorno bipolar em foz, Psicóloga para transtorno de personalidade em foz, Psicóloga para compulsões em foz, Psicóloga para vícios emocionais em foz, Psicóloga para desenvolvimento pessoal em foz, Psicóloga para terapia breve em foz, Psicóloga especializada em timidez em foz, Psicóloga para tratamento de inibições emocionais em foz, Psicóloga para superar insegurança em foz, Psicóloga para controle emocional em foz, Psicóloga para superar medos em foz, Psicóloga para melhorar a comunicação em foz, Psicóloga para fortalecer a autoconfiança em foz, Quanto custa uma sessão com psicóloga em foz?, Psicóloga com atendimento acessível em foz, Psicóloga com atendimento presencial em foz, Psicóloga com atendimento online em foz, Psicóloga com horário flexível em foz, Onde agendar consulta com psicóloga em foz?, Psicóloga com primeira sessão grátis em foz, Psicóloga com alta recomendação em foz, Melhor clínica de psicologia em foz, Terapias em foz, Onde fazer terapias em foz, Melhor clínica de terapias em foz, Terapias alternativas em foz, Terapias holísticas em foz, Terapias integrativas em foz, Terapias para ansiedade em foz, Terapias para depressão em foz, Terapias para autoestima em foz, Terapias para autoconhecimento em foz, Terapias para bloqueios emocionais em foz, Terapias para traumas em foz, Terapias para luto em foz, Terapias para estresse em foz, Terapias para fobias em foz, Terapias para síndrome do pânico em foz, Terapias para relacionamentos em foz, Terapias para inteligência emocional em foz, Terapias para equilíbrio mental em foz, Terapias para meditação e relaxamento em foz, Terapias para desenvolvimento pessoal em foz, Terapias para insegurança em foz, Terapias para autoconfiança em foz, Terapias para controle emocional em foz, Terapias para superar medos em foz, Terapias para melhorar a comunicação em foz, Terapias para fortalecer o bem-estar emocional em foz, Terapia cognitivo-comportamental em foz, Terapia humanista em foz, Terapia psicanalítica em foz, Terapia breve em foz, Terapia comportamental em foz, Terapia de casal em foz, Terapia familiar em foz, Terapia infantil em foz, Terapia para adolescentes em foz, Terapia para idosos em foz, Terapia ocupacional em foz, Terapia com hipnose em foz, Terapia com PNL em foz, Terapia com reprogramação mental em foz, Terapia transpessoal em foz, Terapia energética em foz, Terapia com Reiki em foz, Terapia com Barras de Access em foz, Terapia com ThetaHealing em foz, Terapia com Florais de Bach em foz, Terapia com acupuntura em foz, Terapia com aromaterapia em foz, Terapia com meditação guiada em foz, Quanto custa uma sessão de terapia em foz?, Onde encontrar terapia acessível em foz?, Terapias com atendimento online em foz, Terapias com atendimento presencial em foz, Clínica especializada em terapias em foz." />
+    <meta name="robots"      content="index, follow" />
+
+    <link href="https://thumb-cdn.soluall.net/prod/adv_ads/g192max/664ba691-5c84-4677-b40c-5930ac1e0fec/6a7349ca-dd78-4e75-a0cb-0c0eac1e09ff.webp?encode=png" rel="icon"/>
+    <link href="https://thumb-cdn.soluall.net/prod/adv_ads/g192max/664ba691-5c84-4677-b40c-5930ac1e0fec/6a7349ca-dd78-4e75-a0cb-0c0eac1e09ff.webp?encode=png" rel="shortcut icon"/>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta property="fb:app_id"        content="299302310124489" />
+    <meta property="og:locale" 		  content="pt_BR" />
+    <meta property="og:url"           content="https://psicologamarielle.com.br/tratamentos/tratamento-para-transtorno-de-ansiedade-639639" />
+    <meta property="og:type"          content="website" />
+    <meta property="og:title"         content="Tratamento para Transtorno de Ansiedade | Psicóloga Marielle Silva  CRP 08/15551" />
+    <meta property="og:description"   content="Na psicanálise, o tratamento da ansiedade vai além do alívio imediato dos sintomas." />
+        <meta property="og:image"         content="https://thumb-cdn.soluall.net/prod/shp_products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png" />
+    <!-- <meta property="og:image:type" 	  content="image/jpeg" /> -->
+    <meta property="og:image:width"   content="760" />
+    <meta property="og:image:height"  content="760" />
+    <meta property="og:image:url"         content="https://thumb-cdn.soluall.net/prod/shp_products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png" />
+    <meta property="og:image:secure_url"  content="https://thumb-cdn.soluall.net/prod/shp_products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png" />
+    
+    <meta itemprop="name" content="Tratamento para Transtorno de Ansiedade | Psicóloga Marielle Silva  CRP 08/15551">
+    <meta itemprop="description" content="Na psicanálise, o tratamento da ansiedade vai além do alívio imediato dos sintomas.">
+        <meta itemprop="image" content="https://thumb-cdn.soluall.net/prod/shp_products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png">
+    
+    <link rel="canonical" href="tratamento-para-transtorno-de-ansiedade-639639.html" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://solutudo-cdn-proxy.soluall.net/">
+    <link rel="preconnect" href="https://thumb-cdn.soluall.net/">
+
+    <link rel="dns-prefetch" href="https://sat.soluall.net/">
+    <link rel="dns-prefetch" href="https://unpkg.com/">
+
+    <link rel="preload" as="image" fetchpriority="high" href="../assets/img/products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff.png" imagesrcset="https://thumb-cdn.soluall.net/prod/shp_products/sp300fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png?encode=webp 300w, https://thumb-cdn.soluall.net/prod/shp_products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png?encode=webp 760w" imagesizes="(max-width: 576px) 100vw, 40vw">
+            <noscript>
+                        <style>[data-aos] { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
+    <!-- Bootstrap enxuto + Splide + AOS -->
+    <link rel="stylesheet" href="../assets/css/vendor.mincc28.css?v=1790619163">
+
+    
+                        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Psychiatric","priceRange":"Não informado","@id":"http://psicologamarielle.com.br/permalink/26232506","name":"Psicóloga Marielle Silva  CRP 08/15551","legalName":"MS Serviços de Psicologia Ltda","foundingDate":"2024-12-19","address":{"@type":"PostalAddress","streetAddress":"Rua Constantino Marochi, 414","addressLocality":"Curitiba","addressRegion":"PR","postalCode":"80030-360","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":"-25.416848","longitude":"-49.259362"},"telephone":"+55 45 99906-7979","description":"Sou Marielle Silva, psicóloga e psicanalista.\r\n\r\nNa clínica, caminho ao lado das palavras e dos silêncios, acompanhando cada história e oferecendo um lugar onde aquilo que atravessa cada pessoa possa ser dito, escutado e compreendido.\r\nO sofrimento não precisa ser apenas algo a ser eliminado ou vencido. Ele também pode abrir perguntas sobre a própria história, sobre aquilo que se repete, angustia ou permanece sem nome.\r\nNeste espaço, paciente e analista caminham juntos em um trabalho que não oferece respostas prontas, mas que pode abrir novas possibilidades de se relacionar consigo, com a própria história e com o mundo.\r\nAtendo adolescentes, adultos e idosos, presencialmente e online, oferecendo uma escuta ética, acolhedora e cuidadosa para questões relacionadas às dores emocionais, aos conflitos, aos relacionamentos, às perdas, às inseguranças e a tantas outras experiências que atravessam a vida.\r\n\r\nCada análise é um percurso singular. O tempo, as palavras e as questões de cada sujeito são respeitados ao longo desse trabalho.\r\n\r\nFormação\r\n• Psicóloga – Faculdade Uniamérica (PR)\r\n• Pós-graduação em Psicanálise – UNIPAR (PR)\r\n• Formação em Psicanálise – APC Curitiba (PR)\r\n• Pós-graduação em Avaliação Psicológica\r\n\r\nSe você sente que há algo em sua história que precisa ser escutado, talvez este seja um momento possível para iniciar esse percurso.\r\nEstou à disposição para conversarmos sobre o seu momento e sobre a possibilidade de começarmos um trabalho.\r\nSe você sente que é hora de escutar aquilo que, em você, ainda não encontrou palavras, talvez este seja um espaço para começar.\r\n\r\nA escuta está aberta.","contactPoint":[{"@type":"ContactPoint","telephone":"+55 45 99906-7979","contactType":"Contato via WhatsApp","contactOption":"HearingImpairedSupported","url":"https://wa.me/5545999067979"}],"sameAs":["https://www.instagram.com/mariellesilva.psi/","https://www.linkedin.com/in/marielle-silva?utm_source=share_via&utm_content=profile&utm_medium=member_ios"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Página inicial","item":"https://psicologamarielle.com.br"},{"@type":"ListItem","position":2,"name":"Tratamentos","item":"https://psicologamarielle.com.br/tratamentos"},{"@type":"ListItem","position":3,"name":"Psicologia","item":"https://psicologamarielle.com.br/tratamentos/psicologia"},{"@type":"ListItem","position":4,"name":"Tratamento para Transtorno de Ansiedade"}]},{"@type":"Service","@id":"https://psicologamarielle.com.br/tratamentos/tratamento-para-transtorno-de-ansiedade-639639#item","name":"Tratamento para Transtorno de Ansiedade","url":"https://psicologamarielle.com.br/tratamentos/tratamento-para-transtorno-de-ansiedade-639639","description":"Na psicanálise, o tratamento da ansiedade vai além do alívio imediato dos sintomas. Em vez de focar apenas em estratégias para controlar a angústia, buscamos compreender o que está por trás dela: o que a ansiedade tenta dizer sobre a história singular de cada sujeito. A ansiedade, nesse olhar, não é o inimigo, mas um sinal — um chamado do inconsciente que revela conflitos internos ainda não elaborados. Em análise, criamos um espaço onde a palavra pode emergir, sem pressa, permitindo que o paciente comece a olhar de outra forma para o que lhe causa ansiedade, aprendendo, ao longo das sessões, uma nova maneira de escutar esse transtorno que, nos dias atuais, atravessa grande parte da humanidade. Não se trata de extinguir o sintoma, mas de compreender o que o sustenta, considerando que suas raízes podem estar em medos, desejos e experiências que se inscreveram ao longo da história do sujeito. Em alguns casos, o acompanhamento com um psiquiatra pode ser necessário para o uso de medicação, especialmente quando os sintomas são intensos. Mas a psicanálise caminha em outra direção: não apenas aliviar o que incomoda, mas atravessar o desconforto para transformar a relação com ele. O que está em jogo não é o controle da ansiedade, mas a possibilidade de dar um novo sentido a ela.","image":"https://thumb-cdn.soluall.net/prod/shp_products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png","serviceType":"Psicologia","provider":{"@id":"http://psicologamarielle.com.br/permalink/26232506"},"areaServed":{"@type":"City","name":"Foz do Iguaçu, PR"}}]}</script>
+            
+    <!-- CSS padrão site -->
+    <style media="screen">
+                html, body { margin: 0; }
+        @media (max-width: 768px) { html, body { font-size: 2.75vw !important; } }
+
+                :root { --sol-main: #1D7C28; --sol-text: #333; --sol-btn-bg: #4E585F; --sol-btn-text: #fff; --sol-radius: 15px; --sol-radius-btn: 15px; --sol-nav: #697D84; }
+        body { color: #333; }
+                ul, li { margin:0; padding: 0; text-decoration: none; list-style: none; list-style-type: none; }
+        a { text-decoration: none; color: #333; }
+        section, footer { scroll-margin-top: 120px; overflow-x: clip; overflow-anchor: none; max-width: 100dvw; padding: 90px 0; }
+        section:nth-of-type(even) { background-color: #f8f8f8; }
+        section:nth-of-type(odd) { background-color: #fff; }
+
+        /* Dropdown aberto sobe o bloco e o wrapper AOS (transform cria stacking context) acima dos vizinhos */
+        section:has(.dropdown-menu.show),
+        [data-aos]:has(.dropdown-menu.show) { position: relative; z-index: 2; }
+
+        /* Setas do carrossel (absolute, right: 0) se alinham ao bloco do título: sem isso dependiam do transform do AOS, e na primeira
+           tela (data-aos removido antes do paint, ex.: recarregar já rolado) iam para a direita da página */
+        :has(> .splide-arrows) { position: relative; }
+
+        /* Estiliza svg como um texto */
+        svg { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.125em; display: inline-block; }
+
+        /* Descrição dos blocos com HTML do editor: parágrafos herdam cor/tamanho do bloco e só têm espaço entre eles */
+        .description--rich p { margin: 0; }
+        .description--rich p + p { margin-top: 16px; }
+
+        /* Remove setinhas do input type number */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+        .button-filled {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+            padding: 24px 35px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            text-decoration: none;
+            text-wrap: nowrap;
+            transition: background-color 0.15s, color 0.15s;
+            color: #fff;
+            background-color: #4E585F;
+            border-radius: 15px;
+            border: 1px solid #4E585F;
+            outline: 0;
+        }
+        .button-filled:hover {
+            color: #4E585F !important;
+            background-color: #fff !important;
+        }
+        .button-unfilled {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+            padding: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            text-decoration: none;
+            text-wrap: nowrap;
+            transition: background-color 0.15s, color 0.15s;
+            background-color: transparent;
+            color: #fff;
+            border-radius: 15px;
+            border: 1px solid #fff;
+            outline: 0;
+        }
+        .button-unfilled:hover {
+            background-color: #fff;
+            color: #4E585F;
+        }
+        .button-filled-inverse {
+            font-size: 16px;
+            color: #4E585F;
+            background-color: #fff; border: 1px solid #fff; padding: 24px 38px;
+        }
+
+        /* --sol-accent: a main_color, ou a cor de texto quando a seção tem o fundo da própria main_color (ToolsV2Helper::sectionBackground) */
+        .splide__pagination__page { background: transparent; border: 1px solid var(--sol-accent, #1D7C28); opacity: 0.6; }
+        .splide__pagination__page.is-active { background: var(--sol-accent, #1D7C28); opacity: 1; transform: scale(1.2); }
+        .splide__arrow:disabled { opacity: 0.35; cursor: default; }
+        .splide__arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+        /* Espaço em cima do track (overflow: hidden) para o card que sobe no hover não ser cortado */
+        section:not([data-created^="banner_"]) .splide__track { padding-top: 12px; margin-top: -12px; }
+        /* Mais de 10 páginas: janela de bolinhas ao redor da ativa (Splide.prototype.mount no fim do layout) */
+        .splide__pagination li.is-hidden { display: none; }
+        .splide__pagination li.is-edge .splide__pagination__page { transform: scale(0.6); }
+
+        /* Carrossel de fade (banners) com o primeiro slide visível antes do Splide montar: o banner é o LCP e o Splide
+           (vendor.min.js, defer) só monta no $(document).ready. Sem isso o .splide fica com visibility: hidden até lá */
+        .splide--first-slide:not(.is-initialized) { visibility: visible; }
+        .splide--first-slide:not(.is-initialized) .splide__slide { width: 100%; }
+        .splide--first-slide:not(.is-initialized) .splide__slide ~ .splide__slide { display: none; }
+
+        .crumb ol { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 0; margin-bottom: 60px; }
+        .crumb li,
+        .crumb a { color: #555; transition: color 0.15s; }
+        .crumb a:hover { color: #aaa; }
+
+        #loader {
+            width: 100%; height: 100dvh; position: fixed; top: 0; left: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 50px;
+            background-color: #fff; transition: opacity 0.5s ease-in-out;
+        }
+        #loader.loaded { opacity: 0; z-index: -1000; pointer-events: none; }
+        #loader img { object-fit: contain; }
+        #loader .spinner-border {
+            width: 40px; height: 40px; border-width: 6px;
+            border-color: #697D84; border-right-color: transparent;
+        }
+
+        .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 1000; transition: all 0.5s ease, transform 1s ease; }
+        .whatsapp-float a {
+            width: 60px; height: 60px; background-color: #25D366;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; border-radius: 50%; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+			transition: all 0.25s ease;
+            position: relative;
+        }
+        .whatsapp-float a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background-color: rgba(37, 211, 102, 0.5);
+            animation: wa-pulse 2s infinite;
+            z-index: -1;
+        }
+        .whatsapp-float a:hover { background-color: #1ebe57; transform: scale(1.1); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+        .whatsapp-float a:hover::before { animation: none; }
+        .whatsapp-float a svg { font-size: 32px; color: #fff; transition: transform 0.25s ease; }
+        .whatsapp-float a:hover svg { transform: rotate(8deg); }
+        @keyframes wa-pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* Fundo das seções fora da primeira dobra só entra perto da tela (data-lazy-bg + JS abaixo) */
+        .js [data-lazy-bg]:not(.is-near-viewport) { background-image: none !important; }
+
+        .youtube-facade { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; background-color: #000; border: 0; cursor: pointer; }
+        .youtube-facade__image { width: 100%; height: 100%; object-fit: cover; }
+        .youtube-facade__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); line-height: 0; opacity: 0.85; transition: opacity 0.15s; }
+        .youtube-facade__play svg { width: 68px; height: 48px; }
+        .youtube-facade:hover .youtube-facade__play { opacity: 1; }
+
+        .screen-only--mobile { display: none; }
+
+        .alert { 
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            padding: 18px 24px; font-size: 16px; font-weight: 500;
+            border-radius: 15px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+        }
+        .alert.alert-success { background-color: #d4edda; color: #155724; border-color: #c3e6cb; }
+        .alert.alert-danger { background-color: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+        .alert svg { font-size: 20px; }
+
+        @media only screen and (max-width: 768px) {
+            section, footer { scroll-margin-top: 9rem; padding: 6rem 0; }
+
+            .container { padding-left: 20px; padding-right: 20px; }
+            .button-filled, .button-unfilled { padding: 2rem 2.5rem; font-size: 1.25rem; }
+
+            .modal-dialog { margin: 20px 20px 5rem; }
+
+            .crumb ol { gap: 0.6rem; margin-bottom: 4rem; font-size: 1.1rem; }
+
+            #loader { gap: 4rem; }
+            #loader .spinner-border { width: 3rem; height: 3rem; border-width: 0.4rem; }
+
+            .whatsapp-float { bottom: 1rem; right: 1rem; }
+            .whatsapp-float a { width: 5rem; height: 5rem; }
+            .whatsapp-float a svg { font-size: 2.5rem; }
+
+            .alert { padding: 1.4rem 2rem; font-size: 1.2rem; }
+            .alert svg { font-size: 1.6rem; }
+
+            .screen-only--desktop { display: none; }
+            .screen-only--mobile { display: block; }
+        }
+    </style>
+
+    <style>
+    #header_003_1787665265 {
+		height: 140px; position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+		background:  no-repeat center / cover;
+				padding: 0 48px;
+		transition: height 0.5s ease, padding 0.5s ease, background-color 0.5s ease, box-shadow 0.5s ease, transform 1s ease;
+	}
+	#header_003_1787665265.scrolled {
+		height: 120px;
+		background-color: #697D84;		box-shadow: 0 2px 10px rgba(0,0,0,.1);
+		padding: 0 24px;
+	}
+    #header_003_1787665265 img { width: 100%; max-width: 400px; height: 100%; max-height: 90px; object-fit: contain; object-position: left }
+	#header_003_1787665265 > a:first-child { flex-shrink: 0; }
+    #header_003_1787665265 nav { display: flex; align-items: center; gap: 16px; }
+    #header_003_1787665265 nav a:not(.button-filled, .dropdown-menu a) { 
+		display: block; padding: 24px; 
+		font-size: 14px; 
+		color: #fff; 
+		text-shadow: ;
+		font-weight: 600; line-height: 1; text-decoration: none; text-align: center; white-space: nowrap; transition: opacity 0.15s; 
+	}
+	#header_003_1787665265 nav.social a:not(.button-filled, .dropdown-menu a) {
+		display: flex; align-items: center; justify-content: center; padding: 8px;
+		font-size: 24px	}
+    #header_003_1787665265 nav a:hover { opacity: 0.7; }
+	#header_003_1787665265 nav .dropdown { position: relative; }
+	#header_003_1787665265 nav .dropdown-toggle {
+		display: flex; align-items: center; gap: 6px; padding: 24px;
+		font-size: 14px;
+		color: #fff;
+		text-shadow: ;
+		font-weight: 600; line-height: 1; text-align: center; white-space: nowrap;
+		background: transparent; border: 0; outline: 0; cursor: pointer; transition: opacity 0.15s;
+	}
+	#header_003_1787665265 nav .dropdown-toggle::after { margin-left: 2px; border-top-color: currentColor; }
+	#header_003_1787665265 nav .dropdown-toggle:hover { opacity: 0.7; }
+	#header_003_1787665265 nav .dropdown-menu {
+		min-width: 240px; max-width: calc(100vw - 32px); max-height: 75vh; padding: 16px 0; overflow-y: auto; overflow-x: hidden;
+		border: 1px solid #ddd; background-color: #fff; background-clip: initial;
+		border-radius: 15px;
+	}
+	#header_003_1787665265 nav .dropdown-menu .dropdown-item {
+		padding: 6px 20px; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; font-weight: 600;
+		font-size: 14px;
+		color: #151515;
+		transition: opacity 0.15s;
+	}
+	#header_003_1787665265 nav .dropdown-menu .dropdown-item--post { font-weight: 400; opacity: 0.85; }
+	#header_003_1787665265 nav .dropdown-menu .dropdown-item-wrap--sub { margin-top: 12px; }
+	#header_003_1787665265 nav .dropdown-menu li:first-child.dropdown-item-wrap--sub { margin-top: 0; }
+	#header_003_1787665265 nav .dropdown-menu .dropdown-item:hover,
+	#header_003_1787665265 nav .dropdown-menu .dropdown-item:focus { background: transparent; opacity: 0.7; }
+
+	/* Menu que não cabe (window.solusiteFitHeader no layout): itens mais próximos e, no limite, botão MENU com o offcanvas */
+	#header_003_1787665265.header--tight nav.links { gap: 4px; }
+	#header_003_1787665265.header--tight nav.links a:not(.button-filled, .dropdown-menu a),
+	#header_003_1787665265.header--tight nav.links .dropdown-toggle { padding-left: 12px; padding-right: 12px; }
+	#header_003_1787665265.header--collapsed nav.links { display: none; }
+	#header_003_1787665265.header--collapsed > button {
+		display: flex; align-items: center; gap: 10px; background-color: transparent; padding: 8px 0;
+		font-size: 14px;
+		color: #fff;
+		text-shadow: ;
+		font-weight: 600; line-height: 1; text-transform: uppercase; border: 0; outline: 0; border-radius: 50rem; transition: opacity 0.15s;
+	}
+	#header_003_1787665265.header--collapsed > button svg { font-size: 24px; }
+
+	#offcanvasMenu003 {
+		height: auto; background-color: #697D84; padding: 30px 16px;
+		border-radius: 15px 15px 0 0;
+	}
+	#offcanvasMenu003 .close {
+		width: 20px; aspect-ratio: 1; position: absolute; top: 20px; right: 20px;
+		display: flex; align-items: center; justify-content: center;
+		font-size: 20px; color: #fff;
+		background: transparent; padding: 0; border: 0; outline: 0;
+	}
+	#offcanvasMenu003 nav { display: flex; flex-direction: column; align-items: center; }
+	#offcanvasMenu003 nav a {
+		display: flex; justify-content: start; padding: 12px; font-size: 16px;
+		color: #fff;
+		font-weight: 600; line-height: 1; letter-spacing: 0.5px; text-decoration: none; text-align: start;
+	}
+	#offcanvasMenu003 .button-filled { width: fit-content; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 20px auto 0; }
+	#offcanvasMenu003 nav.social:has(*) { flex-direction: row; justify-content: center; gap: 10px; margin-top: 40px; }
+	#offcanvasMenu003 nav.social a { padding: 8px; font-size: 32px; }
+	#offcanvasMenu003 nav .dropdown { position: static; width: 100%; }
+	#offcanvasMenu003 nav .dropdown-toggle {
+		display: flex; justify-content: center; align-items: center; gap: 5px; width: 100%; padding: 12px;
+		font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: 0.5px; text-align: center;
+		color: #fff;
+		background: transparent; border: 0; outline: 0;
+	}
+	#offcanvasMenu003 nav .dropdown-menu {
+		width: min(600px, calc(100dvw - 50px)); max-height: 60vh; overflow-y: auto; box-shadow: none; text-align: left;
+		border: 1px solid #ddd; background-color: #fff; background-clip: initial;
+	}
+	#offcanvasMenu003 nav .dropdown-menu .dropdown-item {
+		padding: 10px; font-size: 14px; font-weight: 500; white-space: normal; overflow-wrap: anywhere;
+		color: #151515;
+	}
+	#offcanvasMenu003 nav .dropdown-menu .dropdown-item--post { font-weight: 400; opacity: 0.85; }
+	#offcanvasMenu003 nav .dropdown-menu .dropdown-item-wrap--sub { margin-top: 12px; }
+	#offcanvasMenu003 nav .dropdown-menu li:first-child.dropdown-item-wrap--sub { margin-top: 0; }
+
+    @media (max-width: 768px) {
+        #header_003_1787665265 { height: 9rem; gap: 1.6rem; padding: 1.5rem; }
+        #header_003_1787665265.scrolled { height: 9rem; padding: 1.5rem; }
+        #header_003_1787665265 img { max-width: 15rem; max-height: 6rem; }
+		#header_003_1787665265 > a:first-child { flex-shrink: 1; }
+		#header_003_1787665265 nav.social a:not(.button-filled, .dropdown-menu a) { display: none; }
+        #header_003_1787665265 nav.links { display: none; }
+        #header_003_1787665265 nav .button-unfilled { max-width: 150px; padding: 1rem; font-size: 1rem; line-height: 1.2; }
+        #header_003_1787665265 button,
+        #header_003_1787665265.header--collapsed > button { 
+			display: flex; align-items: center; gap: 1rem; background-color: transparent; padding: 0.8rem 0;
+			font-size: 1.25rem;
+			color: #fff; 
+			text-shadow: ;
+			font-weight: 600; line-height: 1; text-transform: uppercase; border: 0; outline: 0; border-radius: 50rem; transition: opacity 0.15s; 
+		}
+        #header_003_1787665265 button svg,
+        #header_003_1787665265.header--collapsed > button svg { font-size: 2.4rem; }
+
+        #offcanvasMenu003 {
+			height: auto; background-color: #697D84; padding: 3rem 1.5rem;
+			border-radius: 15px 15px 0 0;
+		}
+		#offcanvasMenu003 .close {
+			width: 2rem; aspect-ratio: 1; position: absolute; top: 2rem; right: 2rem; 
+			display: flex; align-items: center; justify-content: center;
+			font-size: 2rem; color: #fff;
+			background: transparent; padding: 0; border: 0; outline: 0;
+		}
+        #offcanvasMenu003 nav { display: flex; flex-direction: column; align-items: center; }
+		#offcanvasMenu003 nav a {
+			display: flex; justify-content: start; padding: 1.25rem; font-size: 1.6rem;
+			color: #fff;
+			font-weight: 600; line-height: 1; letter-spacing: 0.05rem; text-decoration: none; text-align: start;
+		}        
+        #offcanvasMenu003 nav.social:has(*) { flex-direction: row; justify-content: center; gap: 1rem; margin-top: 4rem; }
+        #offcanvasMenu003 nav.social a { padding: 0.8rem; font-size: 3.2rem; }
+		#offcanvasMenu003 nav .dropdown { position: static; width: 100%; }
+		#offcanvasMenu003 nav .dropdown-toggle {
+			display: flex; justify-content: center; align-items: center; gap: 0.5rem; width: 100%; padding: 1.25rem;
+			font-size: 1.6rem; font-weight: 600; line-height: 1; letter-spacing: 0.05rem; text-align: center;
+			color: #fff;
+			background: transparent; border: 0; outline: 0;
+		}
+		#offcanvasMenu003 nav .dropdown-menu {
+			width: calc(100dvw - 5rem); max-height: 60vh; overflow-y: auto; box-shadow: none; text-align: left;
+			border: 1px solid #ddd; background-color: #fff; background-clip: initial;
+		}
+		#offcanvasMenu003 nav .dropdown-menu .dropdown-item {
+			padding: 1rem; font-size: 1.4rem; font-weight: 500; white-space: normal; overflow-wrap: anywhere;
+			color: #151515;
+		}
+		#offcanvasMenu003 nav .dropdown-menu .dropdown-item--post { font-weight: 400; opacity: 0.85; }
+		#offcanvasMenu003 nav .dropdown-menu .dropdown-item-wrap--sub { margin-top: 12px; }
+		#offcanvasMenu003 nav .dropdown-menu li:first-child.dropdown-item-wrap--sub { margin-top: 0; }
+    }
+</style>
+    <style>
+        body { background-color: #f9f9f9; }
+
+		header {
+            background-color: #697D84 !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+        }
+
+        .product-content { overflow-x: clip; padding: 200px 0 120px; }
+        .product-content a.main-image img,
+        .product-content .no-image { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background-color: #f9f9f9; border: 1px solid #e8e8e8; margin-bottom: 8px; border-radius: 15px; }
+        .product-content a.image img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 15px; }
+        .product-content h1 { margin: 0; font-size: 32px; color: #333; font-weight: 600; }
+        .product-content small.old-price { font-size: 18px; color: #b2b2b2; font-weight: 500; text-decoration: line-through; }
+        .product-content span.discount { background-color: #FF6849; padding: 2px 6px; font-size: 15px; color: #fff; font-weight: 700; letter-spacing: -4%; border-radius: 50rem; }
+        .product-content span.offer-stamp { background-color: #FF6849; padding: 4px 12px; font-size: 15px; color: #fff; font-weight: 700; line-height: 1; border-radius: 50rem; }
+        .product-content p.price { margin: 0; font-size: 30px; color: #333; font-weight: 400; }
+        .product-content .description { font-size: 14px; color: #555; font-weight: 500; line-height: 1.6; }
+        .product-content .description h2,
+        .product-content .description h3,
+        .product-content .description h4,
+        .product-content .description h5,
+        .product-content .description h6 { margin: 24px 0 8px; color: #333; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+        .product-content .description > :first-child { margin-top: 0; }
+        .product-content .description h2 { font-size: 20px; }
+        .product-content .description h3 { font-size: 18px; }
+        .product-content .description h4 { font-size: 16px; }
+        .product-content .description h5,
+        .product-content .description h6 { font-size: 14px; }
+        .product-content .description ul,
+        .product-content .description ol { margin: 0 0 16px; padding-left: 20px; }
+        .product-content .description ul { list-style: disc; }
+        .product-content .description ol { list-style: decimal; }
+        .product-content .description li { margin-bottom: 4px; list-style: inherit; }
+        .product-content .description li::marker { color: #333; }
+        .product-content .description li > ul,
+        .product-content .description li > ol { margin: 4px 0 0; }
+		.product-content .button-filled,
+        .product-content .dropdown-whatsapp .dropdown-button { height: 64px; padding-block: 0; font-size: 20px; }
+        .product-content .dropdown-whatsapp .dropdown-button {
+            display: flex; align-items: center; gap: 10px; background-color: #4EC95A; padding: 0 36px;
+            font-size: 20px; color: #fff; font-weight: 600; border: 0; outline: 0;
+            border-radius: 15px;
+            transition: opacity 0.15s;
+        }
+        .product-content .dropdown-whatsapp .dropdown-button:hover { opacity: 0.7; }
+        .product-content .dropdown-whatsapp .dropdown-button svg { font-size: 32px; }
+        .product-content .dropdown-whatsapp .dropdown-button .icon-chevron-down { margin-left: 16px; font-size: 16px; }
+        .product-content .dropdown-whatsapp .dropdown-menu { overflow: hidden; width: 100%; padding: 0; border-radius: 15px; }
+        .product-content .dropdown-whatsapp .dropdown-menu .dropdown-item { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; font-weight: 500; }
+        .product-content .dropdown-whatsapp .dropdown-menu .dropdown-item svg { font-size: 24px; color: #4EC95A; }
+
+        .product-content h2 { margin-top: 100px; font-size: 36px; color: #333; font-weight: 500; }
+
+        #relatedProductsSplide .splide__slide:last-child,
+        #productImgSplide .splide__slide:last-child { margin-right: 0 !important; }
+        #relatedProductsSplide::before,
+        #relatedProductsSplide::after,
+        #productImgSplide::before,
+        #productImgSplide::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 2; width: 50px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+        #relatedProductsSplide::before,
+        #productImgSplide::before { left: 0; background: linear-gradient(to right, #f8f8f8, transparent); }
+        #relatedProductsSplide::after,
+        #productImgSplide::after { right: 0; background: linear-gradient(to left, #f8f8f8, transparent); }
+        #relatedProductsSplide.has-prev::before,
+        #relatedProductsSplide.has-next::after,
+        #productImgSplide.has-prev::before,
+        #productImgSplide.has-next::after { opacity: 1; }
+
+        .fancybox__container { z-index: 1100; }
+
+		#relatedProductsSplide .product { height: 100%; display: flex; flex-direction: column; gap: 24px; background-color: #fff; padding: 24px; text-decoration: none; text-align: start; border: 0; outline: 0; border-radius: 15px; transition: box-shadow 0.15s; }
+		#relatedProductsSplide .product:hover { box-shadow: 0 15px 30px 0 #00000014; }
+		#relatedProductsSplide .product .content { gap: 16px; }
+		#relatedProductsSplide .product img { width: calc(100% + 32px); height: auto; aspect-ratio: 1; object-fit: cover; margin: -16px; margin-bottom: 0; border: 1px solid #f2f2f2; border-radius: 13px; }
+		#relatedProductsSplide .product h3 { min-height: 48px; margin: 0; font-size: 20px; color: #333; font-weight: 500; letter-spacing: 0; overflow: hidden; display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-overflow: ellipsis; }
+		#relatedProductsSplide .product p { margin: 0; font-size: 16px; color: #555; font-weight: 400; line-height: 1.6; overflow: hidden; display: -webkit-box; line-clamp: 3; -webkit-line-clamp: 3; -webkit-box-orient: vertical; text-overflow: ellipsis; }
+        #relatedProductsSplide .product .learn-more { display: flex; align-items: center; gap: 8px; margin-top: auto; font-size: 14px; color: #1D7C28; font-weight: 600; letter-spacing: 0; }
+
+        @media (max-width: 768px) {
+            .product-content { padding: 12rem 0 10rem; }
+            .product-content a.main-image img { margin-bottom: 0.6rem; border-radius: 1.5rem; }
+            .product-content a.image img { border-radius: 1.5rem; }
+            .product-content h1 { font-size: 2.6rem; }
+            .product-content span.old-price { font-size: 1.8rem; }
+            .product-content span.discount { padding: 0.2rem 0.6rem; font-size: 1.5rem; }
+            .product-content span.offer-stamp { padding: 0.4rem 1.2rem; font-size: 1.5rem; }
+            .product-content p.price { font-size: 3rem; }
+            .product-content .description { font-size: 1.4rem; }
+            .product-content .description h2 { font-size: 2rem; }
+            .product-content .description h3 { font-size: 1.8rem; }
+            .product-content .description h4 { font-size: 1.6rem; }
+            .product-content .description h5,
+            .product-content .description h6 { font-size: 1.4rem; }
+            .product-content .description ul,
+            .product-content .description ol { margin-bottom: 1rem; padding-left: 2rem; }
+            .product-content .dropdown-whatsapp .dropdown-button { gap: 1rem; padding: 1.2rem 2.4rem; font-size: 1.8rem; text-wrap: nowrap; }
+            .product-content .dropdown-whatsapp .dropdown-button svg { font-size: 3rem; }
+            .product-content .dropdown-whatsapp .dropdown-button .icon-chevron-down { margin-left: 1.2rem; font-size: 1.6rem; }
+            .product-content .dropdown-whatsapp .dropdown-menu .dropdown-item { padding: 1.6rem; font-size: 1.5rem; }
+
+            .product-content h2 { margin-top: 6rem; font-size: 2.6rem; }
+
+            #relatedProductsSplide { margin: 0 -20px; }
+            #relatedProductsSplide .product { flex: 0 0 100%; flex-direction: row; gap: 2rem; padding: 1.2rem; border-radius: 1.5rem; }
+			#relatedProductsSplide .product img { flex-shrink: 0; width: 11rem; height: 8rem; aspect-ratio: initial; margin: -0.6rem; margin-bottom: 0; border-radius: 1rem; }
+			#relatedProductsSplide .product .content { flex-grow: 1; gap: 0.8rem; }
+			#relatedProductsSplide .product h3 { min-height: 0; font-size: 1.6rem; }
+			#relatedProductsSplide .product p { font-size: 1.3rem; line-height: 1.6; }
+			#relatedProductsSplide .product .learn-more { gap: 1rem; margin-left: auto; font-size: 1.2rem; }
+
+            #relatedProductsSplide::before,
+            #relatedProductsSplide::after,
+            #productImgSplide::before,
+            #productImgSplide::after { width: 3rem; }
+        }
+    </style>
+<style>
+    #footer_003_1787665768 {
+        padding: 60px 0;
+        background-color: #31393d;        text-align: start;
+    }
+    #footer_003_1787665768 .signature,    
+    #footer_003_1787665768 .signature p { 
+        font-size: 14px;
+        color: #fff; 
+    }
+    #footer_003_1787665768 .signature p { margin: 0; text-shadow: ; }
+    #footer_003_1787665768 .signature .button-filled { padding: 8px 16px; font-size: 12px; }
+    #footer_003_1787665768 .signature .icon-heart { color: var(--sol-accent, #1D7C28) }
+    #footer_003_1787665768 .signature img { height: 50px; }
+
+    @media (max-width: 768px) {
+        #footer_003_1787665768 { padding: 6rem 0 7rem; }
+        #footer_003_1787665768 .signature,
+        #footer_003_1787665768 .signature p { font-size: 1.2rem; }
+        #footer_003_1787665768 .signature img { width: auto; height: 3.6rem; }
+    }
+</style>
+    <style type="text/css" media="all">
+    #sobre-mim img { object-fit: contain; }
+    
+    #tratamentos .description, #tratamentos .description a { color: #111; }
+    #tratamentos .service p { color: #333; }
+
+    #formas-de-atendimento .products { max-width: 50%; grid-template-columns: 1fr 1fr; }
+    #formas-de-atendimento a.product h3 { text-align: center; }
+    #formas-de-atendimento a.product p.price { display: none; }
+    #formas-de-atendimento a.product span.learn-more { margin-inline: auto; }
+    
+    @media (max-width: 768px) {
+        #formas-de-atendimento .products { max-width: 100%; }
+    }
+</style>
+</head>
+<body class="sat2-border">
+    <style media="screen">
+    .cookie-consent { width: calc(100% - 32px); max-width: 960px; position: fixed; left: 50%; bottom: 16px; z-index: 9999; display: none; align-items: center; gap: 24px; background-color: #fff; padding: 20px 24px; color: #333; font-size: 14px; line-height: 1.5; border-radius: 15px; box-shadow: 0 8px 30px rgba(0, 0, 0, .12); transform: translateX(-50%); }
+    .cookie-consent--visible { display: flex; }
+    .cookie-consent__text { flex: 1; margin: 0; }
+    .cookie-consent__link { color: inherit; font-weight: 600; text-decoration: underline; }
+    .cookie-consent__actions { flex-shrink: 0; display: flex; gap: 8px; }
+    .cookie-consent__button { padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; border: 1px solid #4E585F; border-radius: 15px; transition: opacity 0.15s; }
+    .cookie-consent__button:hover { opacity: 0.85; }
+    .cookie-consent__button--primary { background-color: #4E585F; color: #fff; }
+    .cookie-consent__button--secondary { background-color: transparent; color: #333; }
+    /* Enquanto o aviso está aberto, o WhatsApp flutuante sobe para ficar acima dele (a altura vem do JS) */
+    body:has(.cookie-consent--visible) .whatsapp-float { bottom: calc(var(--cookie-consent-height, 0px) + 28px); }
+
+    @media (max-width: 768px) {
+        .cookie-consent { bottom: 12px; flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; font-size: 13px; }
+        .cookie-consent__actions { flex-direction: row-reverse; }
+        .cookie-consent__button { flex: 1; padding: 12px 16px; font-size: 13px; }
+    }
+</style>
+<div class="cookie-consent" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+    <p class="cookie-consent__text">Usamos cookies para melhorar sua experiência, analisar o uso do site e personalizar conteúdo. Saiba mais na nossa <a class="cookie-consent__link" href="https://www.solutudo.com.br/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+    <div class="cookie-consent__actions">
+        <button type="button" class="cookie-consent__button cookie-consent__button--secondary" data-consent="rejected">Recusar</button>
+        <button type="button" class="cookie-consent__button cookie-consent__button--primary" data-consent="accepted">Aceitar</button>
+    </div>
+</div>
+<script>
+    // Sem jQuery (o layout V2 carrega o jQuery depois do conteúdo) e logo após o HTML do aviso, sem esperar o
+    // DOMContentLoaded: aparece no primeiro paint e não vira um LCP tardio (o V2 espera os scripts defer)
+    (function () {
+        var notice = document.querySelector('.cookie-consent');
+        if (!notice || /(^|;\s*)accept_consent=/.test(document.cookie)) {
+            return;
+        }
+        notice.classList.add('cookie-consent--visible');
+        document.documentElement.style.setProperty('--cookie-consent-height', notice.offsetHeight + 'px');
+        notice.addEventListener('click', function (event) {
+            var choice = event.target.getAttribute('data-consent');
+            if (!choice) {
+                return;
+            }
+            var expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+            document.cookie = 'accept_consent=consent-' + choice + '-year; expires=' + expires + '; path=/';
+            notice.classList.remove('cookie-consent--visible');
+        });
+    })();
+</script>
+    
+    <main>
+        <div id="loader">
+                            <img width="200" height="200" src="https://thumb-cdn.soluall.net/prod/adv_ads/g640max/664ba691-5c84-4677-b40c-5930ac1e0fec/6a7349ad-8b1c-4aaf-bdca-0b05ac1e09ff.webp?encode=webp" alt="Psicóloga Marielle Silva  CRP 08/15551">
+                        <div class="spinner-border" role="status">
+                <span class="visually-hidden">Carregando...</span>
+            </div>
+        </div>
+        <script>
+            // Em geral sai já no script depois do conteúdo; aqui fica a reserva para quando a primeira tela depende de JS:
+            // sai assim que o HTML estiver pronto (sem esperar imagens/iframes), com limite de 1,5s se algum script atrasar
+            (function() {
+                var loader = document.getElementById('loader');
+                function hideLoader() { loader.classList.add('loaded'); }
+                document.addEventListener('DOMContentLoaded', hideLoader);
+                setTimeout(hideLoader, 1500);
+            })();
+        </script>
+
+        
+
+
+<header data-created="header_003_1787665265" id="header_003_1787665265">
+	<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;home&quot;,&quot;_internal&quot;:true}" href="../index.html" aria-label="Psicóloga Marielle Silva  CRP 08/15551">
+		<img width="400" height="100" class="logo" alt="Psicóloga Marielle Silva  CRP 08/15551" title="Psicóloga Marielle Silva  CRP 08/15551" src="https://thumb-cdn.soluall.net/prod/adv_ads/g800x300max/664ba691-5c84-4677-b40c-5930ac1e0fec/6a8da36b-c0b4-4e5f-a8f5-522aac1e0fec.webp?encode=webp">
+	</a>
+	<nav class="links">
+		<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/#sobre-mim&quot;}" href='../index.html#sobre-mim' class='anchor'>Sobre mim</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/formas-de-atendimento&quot;}" href='../formas-de-atendimento.html' class='anchor'>Formas de atendimento</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/tratamentos&quot;}" href='../tratamentos.html' class='anchor'>Tratamentos</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/#livros&quot;}" href='../index.html#livros' class='anchor'>Livros</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/#contato&quot;}" href='../index.html#contato' class='anchor'>Contato</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/#localizacao&quot;}" href='../index.html#localizacao' class='anchor'>Localização</a>	</nav>
+	<nav class="social">
+													<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;econtact&quot;,&quot;element&quot;:&quot;instagram&quot;,&quot;target_url&quot;:&quot;https://www.instagram.com/mariellesilva.psi/&quot;}" href="https://www.instagram.com/mariellesilva.psi/" target="_blank" aria-label="Instagram">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+			</a>
+							<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;econtact&quot;,&quot;element&quot;:&quot;linkedin&quot;,&quot;target_url&quot;:&quot;https://www.linkedin.com/in/marielle-silva?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios&quot;}" href="https://www.linkedin.com/in/marielle-silva?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" aria-label="Linkedin">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+			</a>
+									<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;econtact&quot;,&quot;element&quot;:&quot;tiktok&quot;,&quot;target_url&quot;:&quot;https://www.tiktok.com/@mariellesilva.oficial?_r=1&amp;_t=ZS-99cCdJDUf4h&quot;}" href="https://www.tiktok.com/@mariellesilva.oficial?_r=1&amp;_t=ZS-99cCdJDUf4h" target="_blank" aria-label="TikTok">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+			</a>
+									<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;econtact&quot;,&quot;element&quot;:&quot;doctoralia&quot;,&quot;target_url&quot;:&quot;https://www.doctoralia.com.br/marielle-silva/psicologo-psicanalista/curitiba&quot;}" href="https://www.doctoralia.com.br/marielle-silva/psicologo-psicanalista/curitiba" target="_blank" aria-label="Doctoralia">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326.000000 309.000000"><g xmlns="http://www.w3.org/2000/svg" transform="translate(0.000000,309.000000) scale(0.100000,-0.100000)" stroke="none"><path d="M1345 3047 c-24 -20 -28 -34 -40 -132 -7 -61 -21 -209 -30 -330 -9 -121 -21 -256 -26 -300 -5 -44 -9 -98 -9 -121 0 -53 -34 -105 -77 -117 -25 -8 -101 7 -384 73 -525 122 -521 122 -549 115 -52 -13 -67 -41 -146 -281 l-76 -233 18 -38 c23 -46 -9 -30 379 -192 55 -23 138 -58 184 -78 104 -44 124 -41 205 34 182 169 470 365 716 488 58 28 192 87 299 130 149 61 195 84 204 102 7 16 6 63 -2 160 -17 191 -39 452 -46 550 -8 102 -18 139 -47 170 -21 23 -22 23 -284 23 -259 0 -263 0 -289 -23z"/><path d="M2950 2234 c-314 -59 -470 -98 -675 -172 -722 -258 -1329 -730 -1751 -1364 -51 -75 -99 -151 -108 -169 -20 -40 -21 -98 -1 -126 14 -20 157 -122 443 -316 173 -118 188 -112 327 124 27 47 118 174 184 259 159 205 354 404 545 558 106 85 322 232 417 285 172 95 435 213 539 241 14 4 34 11 45 15 33 13 85 28 180 52 107 26 130 40 144 82 10 28 2 59 -62 254 -40 122 -81 234 -92 249 -16 20 -30 27 -65 29 -25 2 -56 1 -70 -1z"/><path d="M2247 1051 c-178 -142 -381 -372 -407 -461 -9 -30 5 -60 52 -111 12 -14 106 -121 207 -238 101 -117 195 -217 208 -222 52 -20 73 -10 259 123 212 151 231 168 240 214 7 36 28 -3 -269 484 -82 135 -156 251 -165 258 -28 21 -49 13 -125 -47z"/></g></svg>
+			</a>
+					</nav>
+	<button 
+		class="d-sm-none" 
+		type="button" 
+		data-bs-toggle="offcanvas" 
+		data-bs-target="#offcanvasMenu003" 
+		aria-controls="offcanvasMenu003"
+		aria-label="Menu"
+		data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu&quot;}"	>
+		Menu <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg>
+	</button>
+</header>
+<div class="offcanvas offcanvas-bottom d-sm-none" tabindex="-1" id="offcanvasMenu003" aria-labelledby="offcanvasMenu003Label">
+	<div class="offcanvas-body">
+		<button type="button" class="close" data-bs-dismiss="offcanvas" aria-label="Close">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+		</button>
+		<nav>
+			<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/#sobre-mim&quot;}" href='../index.html#sobre-mim' class='anchor'>Sobre mim</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/formas-de-atendimento&quot;}" href='../formas-de-atendimento.html' class='anchor'>Formas de atendimento</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/tratamentos&quot;}" href='../tratamentos.html' class='anchor'>Tratamentos</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/#livros&quot;}" href='../index.html#livros' class='anchor'>Livros</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/#contato&quot;}" href='../index.html#contato' class='anchor'>Contato</a><a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;menu_item&quot;,&quot;target_url&quot;:&quot;/#localizacao&quot;}" href='../index.html#localizacao' class='anchor'>Localização</a>		</nav>
+		<nav class="social">
+																			<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;econtact&quot;,&quot;element&quot;:&quot;instagram&quot;,&quot;target_url&quot;:&quot;https://www.instagram.com/mariellesilva.psi/&quot;}" href="https://www.instagram.com/mariellesilva.psi/" target="_blank" aria-label="Instagram">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+				</a>
+										<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;econtact&quot;,&quot;element&quot;:&quot;linkedin&quot;,&quot;target_url&quot;:&quot;https://www.linkedin.com/in/marielle-silva?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios&quot;}" href="https://www.linkedin.com/in/marielle-silva?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" aria-label="Linkedin">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+				</a>
+													<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;econtact&quot;,&quot;element&quot;:&quot;tiktok&quot;,&quot;target_url&quot;:&quot;https://www.tiktok.com/@mariellesilva.oficial?_r=1&amp;_t=ZS-99cCdJDUf4h&quot;}" href="https://www.tiktok.com/@mariellesilva.oficial?_r=1&amp;_t=ZS-99cCdJDUf4h" target="_blank" aria-label="TikTok">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+				</a>
+													<a data-sat2="{&quot;block&quot;:&quot;v2/headers/header_003&quot;,&quot;action&quot;:&quot;econtact&quot;,&quot;element&quot;:&quot;doctoralia&quot;,&quot;target_url&quot;:&quot;https://www.doctoralia.com.br/marielle-silva/psicologo-psicanalista/curitiba&quot;}" href="https://www.doctoralia.com.br/marielle-silva/psicologo-psicanalista/curitiba" target="_blank" aria-label="Doctoralia">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326.000000 309.000000"><g xmlns="http://www.w3.org/2000/svg" transform="translate(0.000000,309.000000) scale(0.100000,-0.100000)" stroke="none"><path d="M1345 3047 c-24 -20 -28 -34 -40 -132 -7 -61 -21 -209 -30 -330 -9 -121 -21 -256 -26 -300 -5 -44 -9 -98 -9 -121 0 -53 -34 -105 -77 -117 -25 -8 -101 7 -384 73 -525 122 -521 122 -549 115 -52 -13 -67 -41 -146 -281 l-76 -233 18 -38 c23 -46 -9 -30 379 -192 55 -23 138 -58 184 -78 104 -44 124 -41 205 34 182 169 470 365 716 488 58 28 192 87 299 130 149 61 195 84 204 102 7 16 6 63 -2 160 -17 191 -39 452 -46 550 -8 102 -18 139 -47 170 -21 23 -22 23 -284 23 -259 0 -263 0 -289 -23z"/><path d="M2950 2234 c-314 -59 -470 -98 -675 -172 -722 -258 -1329 -730 -1751 -1364 -51 -75 -99 -151 -108 -169 -20 -40 -21 -98 -1 -126 14 -20 157 -122 443 -316 173 -118 188 -112 327 124 27 47 118 174 184 259 159 205 354 404 545 558 106 85 322 232 417 285 172 95 435 213 539 241 14 4 34 11 45 15 33 13 85 28 180 52 107 26 130 40 144 82 10 28 2 59 -62 254 -40 122 -81 234 -92 249 -16 20 -30 27 -65 29 -25 2 -56 1 -70 -1z"/><path d="M2247 1051 c-178 -142 -381 -372 -407 -461 -9 -30 5 -60 52 -111 12 -14 106 -121 207 -238 101 -117 195 -217 208 -222 52 -20 73 -10 259 123 212 151 231 168 240 214 7 36 28 -3 -269 484 -82 135 -156 251 -165 258 -28 21 -49 13 -125 -47z"/></g></svg>
+				</a>
+								</nav>
+	</div>
+</div>
+
+<script>
+	// Ajuste do menu logo depois do HTML do header e do offcanvas, sem jQuery: o loader sai antes do $(document).ready
+	window.solusiteFitHeader(document.getElementById('header_003_1787665265'), document.getElementById('offcanvasMenu003'));
+</script>
+
+
+
+<main class="product-content">
+    <div class="container">
+				<nav class="crumb">
+			<ol>
+																		<li>
+						<a
+							href="../index.html"
+							data-sat2="{&quot;section&quot;:&quot;breadcrumb&quot;,&quot;action&quot;:&quot;link&quot;,&quot;element&quot;:0,&quot;_internal&quot;:true}"						>Página inicial</a>
+					</li>
+																				<li class="divider">&raquo;</li>
+										<li>
+						<a
+							href="../tratamentos.html"
+							data-sat2="{&quot;section&quot;:&quot;breadcrumb&quot;,&quot;action&quot;:&quot;link&quot;,&quot;element&quot;:1,&quot;_internal&quot;:true}"						>Tratamentos</a>
+					</li>
+																				<li class="divider">&raquo;</li>
+										<li>
+						<a
+							href="psicologia.html"
+							data-sat2="{&quot;section&quot;:&quot;breadcrumb&quot;,&quot;action&quot;:&quot;link&quot;,&quot;element&quot;:2,&quot;_internal&quot;:true}"						>Psicologia</a>
+					</li>
+																				<li class="divider">&raquo;</li>
+										<li>
+						<a
+							href="#"
+							data-sat2="{&quot;section&quot;:&quot;breadcrumb&quot;,&quot;action&quot;:&quot;link&quot;,&quot;element&quot;:3,&quot;_internal&quot;:true}"						>Tratamento para Transtorno de Ansiedade</a>
+					</li>
+												</ol>
+		</nav>
+        <div class="row g-5">
+            <div class="col-sm-5">
+                                    <a
+                        href="../assets/img/products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff.png"
+                        class="main-image"
+                        aria-label="Tratamento para Transtorno de Ansiedade"
+                        data-fancybox="product_gallery"
+                    >
+                        <img width="760" height="570" fetchpriority="high" decoding="async" src="../assets/img/products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff.png" srcset="https://thumb-cdn.soluall.net/prod/shp_products/sp300fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png?encode=webp 300w, https://thumb-cdn.soluall.net/prod/shp_products/sp760fw/66c73da6-26a0-4362-a0b2-7ec1ac1e09ff/699f2fd0-681c-42be-8dae-2032ac1e09ff.png?encode=webp 760w" sizes="(max-width: 576px) 100vw, 40vw" alt="Tratamento para Transtorno de Ansiedade">
+                    </a>
+                                            </div>
+            <div class="col-sm-7">
+                <div class="d-flex flex-column gap-5 gap-sm-4">
+                    <h1>Tratamento para Transtorno de Ansiedade</h1>
+                                        <div class="description">
+                        <p>Na psican&aacute;lise, o tratamento da ansiedade vai al&eacute;m do al&iacute;vio imediato dos sintomas. Em vez de focar apenas em estrat&eacute;gias para controlar a ang&uacute;stia, buscamos compreender o que est&aacute; por tr&aacute;s dela: o que a ansiedade tenta dizer sobre a hist&oacute;ria singular de cada sujeito. A ansiedade, nesse olhar, n&atilde;o &eacute; o inimigo, mas um sinal &mdash; um chamado do inconsciente que revela conflitos internos ainda n&atilde;o elaborados.</p>
+
+<p>Em an&aacute;lise, criamos um espa&ccedil;o onde a palavra pode emergir, sem pressa, permitindo que o paciente comece a olhar de outra forma para o que lhe causa ansiedade, aprendendo, ao longo das sess&otilde;es, uma nova maneira de escutar esse transtorno que, nos dias atuais, atravessa grande parte da humanidade. N&atilde;o se trata de extinguir o sintoma, mas de compreender o que o sustenta, considerando que suas ra&iacute;zes podem estar em medos, desejos e experi&ecirc;ncias que se inscreveram ao longo da hist&oacute;ria do sujeito.</p>
+
+<p>Em alguns casos, o acompanhamento com um psiquiatra pode ser necess&aacute;rio para o uso de medica&ccedil;&atilde;o, especialmente quando os sintomas s&atilde;o intensos. Mas a psican&aacute;lise caminha em outra dire&ccedil;&atilde;o: n&atilde;o apenas aliviar o que incomoda, mas atravessar o desconforto para transformar a rela&ccedil;&atilde;o com ele. O que est&aacute; em jogo n&atilde;o &eacute; o controle da ansiedade, mas a possibilidade de dar um novo sentido a ela.</p>                    </div>
+                    <div class="d-flex gap-3">
+                                                                                                    <div class="dropdown dropdown-whatsapp">
+                                                                    <button class="dropdown-button send-whats-message" wnumber="(045) 9990-67979"
+                                        data-sat2="{&quot;block&quot;:&quot;v2/products/details&quot;,&quot;shp_product_id&quot;:&quot;639639&quot;,&quot;action&quot;:&quot;send_whatsapp_message&quot;,&quot;target_url&quot;:&quot;https://wa.me/55(045) 9990-67979&quot;}"                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                                        Enviar no WhatsApp
+                                    </button>
+                                                                                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                    <h2 class="mb-5" data-aos="fade-up">Itens relacionados</h2>
+            <div id="relatedProductsSplide" class="splide">
+                <div class="splide__track">
+                    <div class="splide__list">
+                                                                                <div class="splide__slide pb-5" data-aos="fade-up" data-aos-delay="200">
+                                <a
+                                    href="tratamento-para-desenvolvimento-profissional-e-pessoal-639653.html"
+                                    class="product"
+                                    data-sat2="{&quot;block&quot;:&quot;v2/products/details&quot;,&quot;shp_product_id&quot;:&quot;639639&quot;,&quot;action&quot;:&quot;related_product&quot;,&quot;target_url&quot;:&quot;/products_v2/details/slug:tratamento-para-desenvolvimento-profissional-e-pessoal/id:639653&quot;}"                                >
+                                    <img width="512" height="512" loading="lazy" decoding="async" src="../assets/img/products/sp512box/66c74597-58c0-4ee2-becd-5fb0ac1e0fec.png" srcset="https://thumb-cdn.soluall.net/prod/shp_products/sp180fw/66c74597-58c0-4ee2-becd-5fb0ac1e0fec/699f2e36-fef0-4307-bead-1d67ac1e09ff.png?encode=webp 180w, https://thumb-cdn.soluall.net/prod/shp_products/sp300fw/66c74597-58c0-4ee2-becd-5fb0ac1e0fec/699f2e36-fef0-4307-bead-1d67ac1e09ff.png?encode=webp 300w, https://thumb-cdn.soluall.net/prod/shp_products/sp512box/66c74597-58c0-4ee2-becd-5fb0ac1e0fec/699f2e36-fef0-4307-bead-1d67ac1e09ff.png?encode=webp 512w" sizes="(max-width: 768px) 31vw, 400px" alt="Tratamento Para Desenvolvimento Profissional e Pessoal">
+                                    <div class="content h-100 d-flex flex-column">
+                                        <h3>Tratamento Para Desenvolvimento Profissional e Pe...</h3>
+                                        <p>Crescer, evoluir e encontrar um caminho autêntico na vida profissional e pessoal não é apenas sob...</p>
+                                        <span class="learn-more">
+                                            Saiba mais <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                <div class="splide__slide pb-5" data-aos="fade-up" data-aos-delay="400">
+                                <a
+                                    href="tratamento-para-bloqueios-emocionais-639652.html"
+                                    class="product"
+                                    data-sat2="{&quot;block&quot;:&quot;v2/products/details&quot;,&quot;shp_product_id&quot;:&quot;639639&quot;,&quot;action&quot;:&quot;related_product&quot;,&quot;target_url&quot;:&quot;/products_v2/details/slug:tratamento-para-bloqueios-emocionais/id:639652&quot;}"                                >
+                                    <img width="512" height="512" loading="lazy" decoding="async" src="../assets/img/products/sp512box/66c74502-43a0-45d2-a163-5f01ac1e0fec.png" srcset="https://thumb-cdn.soluall.net/prod/shp_products/sp180fw/66c74502-43a0-45d2-a163-5f01ac1e0fec/699f2e48-1e7c-482d-81c9-1d67ac1e09ff.png?encode=webp 180w, https://thumb-cdn.soluall.net/prod/shp_products/sp300fw/66c74502-43a0-45d2-a163-5f01ac1e0fec/699f2e48-1e7c-482d-81c9-1d67ac1e09ff.png?encode=webp 300w, https://thumb-cdn.soluall.net/prod/shp_products/sp512box/66c74502-43a0-45d2-a163-5f01ac1e0fec/699f2e48-1e7c-482d-81c9-1d67ac1e09ff.png?encode=webp 512w" sizes="(max-width: 768px) 31vw, 400px" alt="Tratamento Para Bloqueios Emocionais">
+                                    <div class="content h-100 d-flex flex-column">
+                                        <h3>Tratamento Para Bloqueios Emocionais</h3>
+                                        <p>Talvez você já tenha sentido que algo dentro de você está bloquiado. Como se existisse uma barrei...</p>
+                                        <span class="learn-more">
+                                            Saiba mais <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                <div class="splide__slide pb-5" data-aos="fade-up" data-aos-delay="600">
+                                <a
+                                    href="tratamento-para-inibicoes-639651.html"
+                                    class="product"
+                                    data-sat2="{&quot;block&quot;:&quot;v2/products/details&quot;,&quot;shp_product_id&quot;:&quot;639639&quot;,&quot;action&quot;:&quot;related_product&quot;,&quot;target_url&quot;:&quot;/products_v2/details/slug:tratamento-para-inibicoes/id:639651&quot;}"                                >
+                                    <img width="512" height="512" loading="lazy" decoding="async" src="../assets/img/products/sp512box/66c743df-e1a8-4f39-9196-5d63ac1e0fec.png" srcset="https://thumb-cdn.soluall.net/prod/shp_products/sp180fw/66c743df-e1a8-4f39-9196-5d63ac1e0fec/699f2e5b-fe84-4922-9e6f-1dbfac1e09ff.png?encode=webp 180w, https://thumb-cdn.soluall.net/prod/shp_products/sp300fw/66c743df-e1a8-4f39-9196-5d63ac1e0fec/699f2e5b-fe84-4922-9e6f-1dbfac1e09ff.png?encode=webp 300w, https://thumb-cdn.soluall.net/prod/shp_products/sp512box/66c743df-e1a8-4f39-9196-5d63ac1e0fec/699f2e5b-fe84-4922-9e6f-1dbfac1e09ff.png?encode=webp 512w" sizes="(max-width: 768px) 31vw, 400px" alt="Tratamento Para Inibições">
+                                    <div class="content h-100 d-flex flex-column">
+                                        <h3>Tratamento Para Inibições</h3>
+                                        <p>Na psicanálise, as inibições e bloqueios emocionais — dificuldades nos relacionamentos, na vida p...</p>
+                                        <span class="learn-more">
+                                            Saiba mais <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                <div class="splide__slide pb-5" data-aos="fade-up" data-aos-delay="800">
+                                <a
+                                    href="tratamentos-para-eventos-traumaticos-639650.html"
+                                    class="product"
+                                    data-sat2="{&quot;block&quot;:&quot;v2/products/details&quot;,&quot;shp_product_id&quot;:&quot;639639&quot;,&quot;action&quot;:&quot;related_product&quot;,&quot;target_url&quot;:&quot;/products_v2/details/slug:tratamentos-para-eventos-traumaticos/id:639650&quot;}"                                >
+                                    <img width="512" height="512" loading="lazy" decoding="async" src="../assets/img/products/sp512box/66c741e2-1608-415e-88b6-5935ac1e0fec.png" srcset="https://thumb-cdn.soluall.net/prod/shp_products/sp180fw/66c741e2-1608-415e-88b6-5935ac1e0fec/699f2e70-3d48-42ae-9c96-1de3ac1e09ff.png?encode=webp 180w, https://thumb-cdn.soluall.net/prod/shp_products/sp300fw/66c741e2-1608-415e-88b6-5935ac1e0fec/699f2e70-3d48-42ae-9c96-1de3ac1e09ff.png?encode=webp 300w, https://thumb-cdn.soluall.net/prod/shp_products/sp512box/66c741e2-1608-415e-88b6-5935ac1e0fec/699f2e70-3d48-42ae-9c96-1de3ac1e09ff.png?encode=webp 512w" sizes="(max-width: 768px) 31vw, 400px" alt="Tratamentos Para Eventos Traumáticos">
+                                    <div class="content h-100 d-flex flex-column">
+                                        <h3>Tratamentos Para Eventos Traumáticos</h3>
+                                        <p>O trauma não é apenas um evento do passado, mas algo que continua a reverberar no presente, manif...</p>
+                                        <span class="learn-more">
+                                            Saiba mais <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                <div class="splide__slide pb-5" data-aos="fade-up" data-aos-delay="1000">
+                                <a
+                                    href="tratamento-para-surtos-psicoticos-639649.html"
+                                    class="product"
+                                    data-sat2="{&quot;block&quot;:&quot;v2/products/details&quot;,&quot;shp_product_id&quot;:&quot;639639&quot;,&quot;action&quot;:&quot;related_product&quot;,&quot;target_url&quot;:&quot;/products_v2/details/slug:tratamento-para-surtos-psicoticos/id:639649&quot;}"                                >
+                                    <img width="512" height="512" loading="lazy" decoding="async" src="../assets/img/products/sp512box/66c74126-91c8-4367-a856-57e6ac1e0fec.png" srcset="https://thumb-cdn.soluall.net/prod/shp_products/sp180fw/66c74126-91c8-4367-a856-57e6ac1e0fec/699f3031-873c-4b8a-8e44-1ec5ac1e09ff.png?encode=webp 180w, https://thumb-cdn.soluall.net/prod/shp_products/sp300fw/66c74126-91c8-4367-a856-57e6ac1e0fec/699f3031-873c-4b8a-8e44-1ec5ac1e09ff.png?encode=webp 300w, https://thumb-cdn.soluall.net/prod/shp_products/sp512box/66c74126-91c8-4367-a856-57e6ac1e0fec/699f3031-873c-4b8a-8e44-1ec5ac1e09ff.png?encode=webp 512w" sizes="(max-width: 768px) 31vw, 400px" alt="Tratamento Para Surtos Psicóticos">
+                                    <div class="content h-100 d-flex flex-column">
+                                        <h3>Tratamento Para Surtos Psicóticos</h3>
+                                        <p>O tratamento de pacientes com surtos psicóticos, do ponto de vista psicanalítico, envolve mais do...</p>
+                                        <span class="learn-more">
+                                            Saiba mais <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                                                                                <div class="splide__slide pb-5" data-aos="fade-up" data-aos-delay="1200">
+                                <a
+                                    href="tratamento-para-tdah-639643.html"
+                                    class="product"
+                                    data-sat2="{&quot;block&quot;:&quot;v2/products/details&quot;,&quot;shp_product_id&quot;:&quot;639639&quot;,&quot;action&quot;:&quot;related_product&quot;,&quot;target_url&quot;:&quot;/products_v2/details/slug:tratamento-para-tdah/id:639643&quot;}"                                >
+                                    <img width="512" height="512" loading="lazy" decoding="async" src="../assets/img/products/sp512box/66c73ef2-cb88-4329-9797-024eac1e09ff.png" srcset="https://thumb-cdn.soluall.net/prod/shp_products/sp180fw/66c73ef2-cb88-4329-9797-024eac1e09ff/699f2f0a-842c-4240-b61a-1ed2ac1e09ff.png?encode=webp 180w, https://thumb-cdn.soluall.net/prod/shp_products/sp300fw/66c73ef2-cb88-4329-9797-024eac1e09ff/699f2f0a-842c-4240-b61a-1ed2ac1e09ff.png?encode=webp 300w, https://thumb-cdn.soluall.net/prod/shp_products/sp512box/66c73ef2-cb88-4329-9797-024eac1e09ff/699f2f0a-842c-4240-b61a-1ed2ac1e09ff.png?encode=webp 512w" sizes="(max-width: 768px) 31vw, 400px" alt="Tratamento para TDAH">
+                                    <div class="content h-100 d-flex flex-column">
+                                        <h3>Tratamento para TDAH</h3>
+                                        <p>Viver com TDAH é como tentar segurar o vento: os pensamentos correm, as ideias escapam, as tarefa...</p>
+                                        <span class="learn-more">
+                                            Saiba mais <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l128-128z"/></svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                                            </div>
+                </div>
+            </div>
+            </div>
+</main>
+
+
+
+<footer data-created="footer_003_1787665768" id="footer_003_1787665768" data-tone="dark">
+    <div class="container">
+        <div class="signature row d-inline-flex d-sm-flex align-items-start align-items-sm-center gy-5 gy-md-0">
+            <div class="col-md-7 text-sm-start">
+                <p>&copy; Copyright / 2026 • Psicóloga Marielle Silva  CRP 08/15551 • Todos os direitos reservados</p>
+            </div>
+            <div class="col-md-5">
+                                <div class="w-100 d-inline-flex flex-column flex-md-row align-items-start align-items-sm-center justify-content-end gap-5">
+                    <a data-sat2="{&quot;block&quot;:&quot;v2/footers/footer_003&quot;,&quot;action&quot;:&quot;ad&quot;}" href="https://www.solutudo.com.br/psicologa-marielle-silva-crp-08-15551-26232506?utm_campaign=Referencia_Clientes&amp;utm_source=Solusite&amp;utm_media=psicologamarielle.com.br" class="button-filled" target="_blank">
+                        Ver na Solutudo <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M384 32c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l320 0zM160 144c-13.3 0-24 10.7-24 24s10.7 24 24 24l94.1 0L119 327c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l135-135L288 328c0 13.3 10.7 24 24 24s24-10.7 24-24l0-160c0-13.3-10.7-24-24-24l-152 0z"/></svg>
+                    </a>
+                    <div class="d-inline-flex align-items-center gap-2">
+                        <p>Feito com</p>
+                        <svg class="icon-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg>
+                        <p>por</p>
+                        <a data-sat2="{&quot;block&quot;:&quot;v2/footers/footer_003&quot;,&quot;action&quot;:&quot;box&quot;}" href="https://www.solutudo.com.br/psicologa-marielle-silva-crp-08-15551-26232506?utm_campaign=Referencia_Clientes&amp;utm_source=Solusite&amp;utm_media=psicologamarielle.com.br" target="_blank" aria-label="Solutudo">
+                            <img width="110" height="50" loading="lazy" decoding="async" src="../assets/img/logo-light279b.png?v=10-dez-2025" title="Feito por Solutudo" alt="Feito por Solutudo" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+        <script>
+            // Roda antes do primeiro paint dos blocos: o que já está na primeira tela aparece sem esperar o AOS (o LCP ficava
+            // com opacity 0 até o JS carregar) e, no celular, toda animação vira fade-up (o transform horizontal inicial
+            // empurrava colunas para fora e alargava a página além da tela)
+            (function() {
+                var items = document.querySelectorAll('[data-aos]');
+                var fold = window.innerHeight;
+                var isMobile = window.innerWidth < 768;
+                for (var i = 0; i < items.length; i++) {
+                    if (items[i].getBoundingClientRect().top < fold) {
+                        items[i].removeAttribute('data-aos');
+                    } else if (isMobile && items[i].tagName !== 'HEADER') {
+                        items[i].setAttribute('data-aos', 'fade-up');
+                    }
+                }
+
+                // Loader sai aqui, sem esperar o vendor.min.js e o jQuery (DOMContentLoaded), quando a primeira tela já está
+                // pronta: só segura se houver um carrossel ainda escondido nela (Splide sem o primeiro slide liberado)
+                var carousels = document.querySelectorAll('.splide:not(.splide--first-slide)');
+                for (var j = 0; j < carousels.length; j++) {
+                    var rect = carousels[j].getBoundingClientRect();
+                    if (carousels[j].offsetParent !== null && rect.top < fold && rect.bottom > 0) return;
+                }
+                document.getElementById('loader').classList.add('loaded');
+            })();
+        </script>
+
+                    <div class="whatsapp-float">
+                <a href="https://wa.me/55045999067979?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    aria-label="Fale conosco pelo WhatsApp"
+                    data-sat2="{&quot;block&quot;:&quot;float_whatsapp&quot;,&quot;action&quot;:&quot;send_whatsapp_message&quot;,&quot;target_url&quot;:&quot;https://wa.me/55045999067979&quot;}"                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                </a>
+            </div>
+            </main>
+
+    
+    <!-- Bootstrap (Collapse, Dropdown, Modal, Offcanvas) + Splide + AutoScroll + AOS -->
+    <script defer src="../assets/js/vendor.mincc28.js?v=1790619163"></script>
+    <script defer src="../assets/js/sat2.js"></script>
+    <script src="../assets/js/jquery.mincc28.js?v=1790619163"></script>
+
+    <script>
+        // Executa o callback uma vez quando o elemento chega perto da tela (APIs e embeds pesados só quando necessários)
+        window.onNearViewport = function(element, callback, rootMargin) {
+            if (!element) return;
+            if (!('IntersectionObserver' in window)) { callback(); return; }
+            var observer = new IntersectionObserver(function(entries) {
+                if (entries[0].isIntersecting) {
+                    observer.disconnect();
+                    callback();
+                }
+            }, { rootMargin: rootMargin || '300px' });
+            observer.observe(element);
+        };
+
+        $('[data-lazy-bg]').each(function() {
+            var section = this;
+            window.onNearViewport(section, function() { section.classList.add('is-near-viewport'); }, '800px');
+        });
+
+        // Fancybox (lightbox) só é baixado na intenção de abrir (mouse em cima ou toque) ou no clique. Por proximidade, com o
+        // gatilho já na primeira tela (imagem dos detalhes), ele executava no carregamento numa tarefa longa.
+        // <script async> em vez de $.ajax: o jQuery avaliava o arquivo inteiro numa tarefa só (globalEval)
+        var fancyboxRequest = null;
+        window.loadFancybox = function() {
+            if (!fancyboxRequest) {
+                var request = fancyboxRequest = $.Deferred();
+                $('<link rel="stylesheet">').attr('href', "#\/js\/v2\/fancybox\/fancybox.css?v=1790619163").appendTo('head');
+                var script = document.createElement('script');
+                script.src = "\/js\/v2\/fancybox\/fancybox.umd.js?v=1790619163";
+                script.async = true;
+                script.onload = function() { request.resolve(); };
+                script.onerror = function() { fancyboxRequest = null; request.reject(); };
+                document.head.appendChild(script);
+            }
+            return fancyboxRequest;
+        };
+
+        $(document).on('mouseenter pointerdown', '[data-fancybox]', function() {
+            window.loadFancybox();
+        });
+
+        $(document).on('click', '[data-fancybox]', function(e) {
+            if (window.Fancybox) return;
+            e.preventDefault();
+            var trigger = this;
+            window.loadFancybox().done(function() { trigger.click(); });
+        });
+
+        // Vídeo do YouTube como imagem + play; o iframe (~800KB de JS) só entra no clique
+        $(document).on('click', '.youtube-facade', function() {
+            var $facade = $(this);
+            var src = $facade.data('src');
+            $('<iframe>', {
+                src: src + (src.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1',
+                title: $facade.attr('aria-label'),
+                frameborder: 0,
+                allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
+                allowfullscreen: true
+            }).replaceAll($facade);
+        });
+
+        // Paginação dos carrosséis com mais de 10 páginas (galerias com dezenas de fotos quebravam em várias linhas de
+        // bolinhas): só 7 ao redor da ativa, as das pontas menores quando há mais além delas, e a janela anda com o
+        // carrossel. Registrado antes dos $(document).ready dos blocos (afterScript), vale para todo Splide montado depois
+        $(document).ready(function() {
+            if (!window.Splide) return;
+            var mount = Splide.prototype.mount;
+            Splide.prototype.mount = function() {
+                var splide = this;
+                splide.on('pagination:mounted pagination:updated', function() {
+                    var items = splide.Components.Pagination.items;
+                    var active = 0;
+                    $.each(items, function(i, item) {
+                        if (item.button.classList.contains('is-active')) active = i;
+                    });
+                    var start = Math.max(0, Math.min(active - 3, items.length - 7));
+                    var end = start + 6;
+                    $.each(items, function(i, item) {
+                        var windowed = items.length > 10;
+                        item.li.classList.toggle('is-hidden', windowed && (i < start || i > end));
+                        item.li.classList.toggle('is-edge', windowed && ((i === start && start > 0) || (i === end && end < items.length - 1)));
+                    });
+                });
+                return mount.apply(this, arguments);
+            };
+        });
+
+        $(document).ready(function() {
+            // O AOS.init lê a posição de todos os [data-aos]: fica para quando o navegador estiver ocioso (no máximo 500ms).
+            // A primeira tela já não depende dele (script logo após o conteúdo)
+            var whenIdle = window.requestIdleCallback || function(callback) { return setTimeout(callback, 1); };
+            whenIdle(function() {
+                AOS.init({ offset: window.innerWidth < 768 ? 10 : 30, duration: 800 });
+            }, { timeout: 500 });
+
+            $(document).on('click', '.bars', function(e) {
+                e.preventDefault();
+                if ($('nav').css('display') == 'none') {
+                    $('nav ul').addClass('flex-column').removeClass('align-items-center').addClass('align-items-start');
+                    $('nav').toggle('fast');
+                } else {
+                    $('nav').toggle('fast', function(e) {
+                        $('nav ul').removeClass('flex-column').addClass('align-items-center').removeClass('align-items-start');
+                    });
+                }
+                return false;
+            });
+
+            // Máscara de telefone/WhatsApp
+            $(document).on('input', '.mask-phone', function() {
+                var val = $(this).val().replace(/\D/g, '');
+                if (val.length > 11) {
+                    val = val.substring(0, 11);
+                }
+                if (val.length > 10) {
+                    val = val.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+                } else if (val.length > 6) {
+                    val = val.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+                } else if (val.length > 2) {
+                    val = val.replace(/^(\d{2})(\d{0,4})$/, '($1) $2');
+                } else if (val.length > 0) {
+                    val = val.replace(/^(\d{0,2})$/, '($1');
+                }
+                $(this).val(val);
+            });
+
+            // sat2.js bloqueado (bloqueador de anúncios) ou fora do ar: a página segue sem os logs, sem erro no console
+            if (!window.SAT2) return;
+            SAT2.baseUrl = "https://sat.soluall.net/";
+            SAT2.token = SAT2.uuid();
+            SAT2.default = {"module":"solusites","device":"desktop"};
+            SAT2.initialize();
+            SAT2.log({"action":"view"});
+        });
+    </script>
+
+    <script>
+        // Leaflet dos blocos de mapa (v2/maps): baixado uma vez por página, só quando o primeiro mapa pede, e o mapa só é
+        // montado com o CSS e o JS carregados. Sem o CSS o Leaflet não acha a pasta dos ícones e o marcador dava 404
+        window.solusiteLoadLeaflet = (function () {
+            var base = 'https://unpkg.com/leaflet@1.5.1/dist/';
+            var callbacks = null;
+            return function (callback) {
+                if (callbacks === true) { callback(); return; }
+                if (callbacks) { callbacks.push(callback); return; }
+                callbacks = [callback];
+
+                var pending = 2;
+                var done = function () {
+                    if (--pending > 0) return;
+                    L.Icon.Default.imagePath = base + 'images/';
+                    var queue = callbacks;
+                    callbacks = true;
+                    queue.forEach(function (fn) { fn(); });
+                };
+
+                var css = document.createElement('link');
+                css.rel = 'stylesheet';
+                css.href = base + 'leaflet.css';
+                css.onload = css.onerror = done;
+                document.head.appendChild(css);
+
+                var script = document.createElement('script');
+                script.src = base + 'leaflet.js';
+                script.onload = done;
+                document.body.appendChild(script);
+            };
+        })();
+    </script>
+    <script>
+	$(document).ready(function() {
+		// Só troca a classe quando o estado muda; listener passivo não segura o scroll
+		var $headers = $('header');
+		var isScrolled = null;
+		function updateHeader() {
+			var scrolled = window.scrollY > 50;
+			if (scrolled !== isScrolled) {
+				isScrolled = scrolled;
+				$headers.toggleClass('scrolled', scrolled);
+			}
+		}
+		window.addEventListener('scroll', updateHeader, { passive: true });
+		updateHeader();
+
+		$(document).on('click', '#offcanvasMenu003 a', function () {
+			bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('offcanvasMenu003')).hide();
+		});
+	});
+</script>
+<script>
+    $(document).ready(function() {
+        if ($('#productImgSplide').length > 0) {
+            const productImgSplide = new Splide('#productImgSplide', {
+                perPage: 4,
+                width: '100%',
+                gap: 8,
+                arrows: false,
+                pagination: false,
+                breakpoints: {
+                    768: {
+                        gap: '0.6rem',
+                    },
+                },
+            });
+
+            productImgSplide.on('mounted move', function () {
+                $('#productImgSplide').toggleClass('has-prev',  productImgSplide.index > 0);
+                $('#productImgSplide').toggleClass('has-next', productImgSplide.index < productImgSplide.length - productImgSplide.options.perPage);
+            }).mount();
+        }
+        if ($('#relatedProductsSplide').length > 0) {
+            const relatedProductsSplide = new Splide('#relatedProductsSplide', {
+                perPage: 3,
+                gap: 24,
+                arrows: false,
+                breakpoints: {
+                    768: {
+                        perPage: 1,
+                        fixedWidth: '32rem',
+                        gap: '1rem',
+                        padding: '1.5rem',
+                    },
+                },
+            });
+
+            relatedProductsSplide.on('mounted move', function () {
+                $('#relatedProductsSplide').toggleClass('has-prev',  relatedProductsSplide.index > 0);
+                $('#relatedProductsSplide').toggleClass('has-next', relatedProductsSplide.index < relatedProductsSplide.length - relatedProductsSplide.options.perPage);
+            }).mount();
+        }
+        $('.send-whats-message').click(function() {
+            var numberComplete = $(this).attr('wnumber');
+            if (numberComplete.startsWith("+")) {
+                var number = numberComplete.replace(/[^0-9.]/g, '');
+            } else {
+                var number = '55' + numberComplete.replace(/[^0-9.]/g, '');
+            }
+            window.open("https://wa.me/" + number + '?text=' + encodeURIComponent("Olá! Vim pelo site e gostaria de mais informações sobre *Tratamento para Transtorno de Ansiedade*."), '_blank');
+        });
+    })
+</script>
+    
+    <script type="text/javascript">
+//<![CDATA[
+
+            var apiUrl = 'https://api-v5.solusite.com.br/';
+            var lang = 'pt-BR';
+        
+//]]>
+</script></body>
+
+</html>
